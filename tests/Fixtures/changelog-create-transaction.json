@@ -1,0 +1,39 @@
+{
+  "changelog": [
+    {
+      "deletedWith": "",
+      "modification": "CREATE",
+      "newValueIsDictionary": false,
+      "objectClass": "transaction",
+      "objectId": 50035,
+      "objectLabel": "1/8/2012 - Internet Center",
+      "oldValueIsDictionary": false,
+      "property": ""
+    },
+    {
+      "deletedWith": "",
+      "modification": "CREATE",
+      "newValueIsDictionary": false,
+      "objectClass": "commisionuser",
+      "objectId": 35,
+      "objectLabel": "",
+      "oldValueIsDictionary": false,
+      "property": ""
+    },
+    {
+      "deletedWith": "",
+      "modification": "CHANGE",
+      "newValueClass": "long",
+      "newValueDisplay": "10",
+      "newValueIsDictionary": false,
+      "objectClass": "customer",
+      "objectId": 50,
+      "objectLabel": "Internet Center",
+      "oldValueClass": "long",
+      "oldValueDisplay": "9",
+      "oldValueIsDictionary": false,
+      "property": "transactionsCount"
+    }
+  ],
+  "showCustomVatWarning": "true"
+}

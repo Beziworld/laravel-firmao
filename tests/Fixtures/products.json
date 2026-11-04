@@ -1,0 +1,141 @@
+{
+  "data": [
+    {
+      "additionalPriceGroups": null,
+      "attachmentsCount": 0,
+      "classificationNumber": null,
+      "codeCN": null,
+      "createdBy": {
+        "id": 9,
+        "label": "Jan Testowy"
+      },
+      "creationDate": "2026-01-16T09:45:14Z",
+      "currentStoreState": 32.0,
+      "customFields": {
+        "custom1": null,
+        "custom3": "X1"
+      },
+      "description": null,
+      "ean": "5901234123457",
+      "grossPriceInStore": 831.36,
+      "gtu": null,
+      "id": 3001,
+      "isGroup": false,
+      "lastUpdateDate": "2026-03-05T10:10:16Z",
+      "name": "Adapter baterii testowy",
+      "netPriceInStore": 675.84,
+      "orderedStoreState": null,
+      "overrunState": false,
+      "parent": null,
+      "product": true,
+      "productCode": "PRD-001",
+      "purchasePriceGroup": {
+        "currency": "PLN",
+        "grossPrice": 25.98,
+        "margin": null,
+        "minSaleQuantity": null,
+        "netPrice": 21.12,
+        "netPriceInPLN": 21.12,
+        "profitMargin": null,
+        "unit": "szt.",
+        "vat": 23.0,
+        "vatNotNull": 23.0
+      },
+      "reservedStoreState": 2.0,
+      "saleGrossPriceInStore": 1968.0,
+      "saleNetPriceInStore": 1600.0,
+      "salePriceGroupA": {
+        "currency": "PLN",
+        "grossPrice": 61.5,
+        "margin": 136.74,
+        "minSaleQuantity": null,
+        "netPrice": 50.0,
+        "netPriceInPLN": 50.0,
+        "profitMargin": 57.76,
+        "unit": "szt.",
+        "vat": 23.0,
+        "vatNotNull": 23.0
+      },
+      "salePriceGroupB": {
+        "currency": "PLN",
+        "grossPrice": 55.35,
+        "margin": null,
+        "minSaleQuantity": 5,
+        "netPrice": 45.0,
+        "netPriceInPLN": 45.0,
+        "profitMargin": null,
+        "unit": "szt.",
+        "vat": 23.0,
+        "vatNotNull": 23.0
+      },
+      "saleable": true,
+      "startSellingDate": null,
+      "tags": [],
+      "totalStoreState": 32.0,
+      "type": {
+        "color": "#09AE1C",
+        "key": "8",
+        "label": "Akcesoria",
+        "label_en": "Accessories"
+      },
+      "warehouseStates": [
+        {
+          "currentStoreState": 30.0,
+          "overrunState": false,
+          "warehouse": {
+            "id": 2,
+            "name": "Magazyn główny"
+          },
+          "warningStoreState": 10.0
+        },
+        {
+          "currentStoreState": 2.0,
+          "overrunState": false,
+          "warehouse": {
+            "id": 5,
+            "name": "Magazyn zapasowy"
+          },
+          "warningStoreState": 0
+        }
+      ],
+      "warningStoreState": 0
+    },
+    {
+      "classificationNumber": null,
+      "createdBy": {
+        "id": 1,
+        "label": "Jacob Smith"
+      },
+      "creationDate": "2012-07-17T08:39:15Z",
+      "currentStoreState": 50.0,
+      "customFields": null,
+      "description": null,
+      "endSellingDate": null,
+      "grossPrice": 12.3,
+      "grossPriceInStore": 615.0,
+      "id": 50001,
+      "lastUpdateDate": "2012-07-17T08:39:15Z",
+      "margin": 20.0,
+      "name": "Przykładowy produkt zmiana nazwy",
+      "netPrice": 10.0,
+      "netPriceInStore": 500.0,
+      "overrunState": true,
+      "productCode": "PR1",
+      "saleGrossPrice": 14.76,
+      "saleGrossPriceInStore": 738.0,
+      "saleNetPrice": 12.0,
+      "saleNetPriceInStore": 600.0,
+      "saleable": true,
+      "startSellingDate": null,
+      "tags": [],
+      "unit": "szt.",
+      "vat": 23.0,
+      "warningStoreState": 88.0
+    }
+  ],
+  "dir": "ASC",
+  "sort": "name",
+  "subSort": null,
+  "subSortDir": null,
+  "totalSize": 2
+}

@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "name": "Domyślny",
+      "invoiceNumber": "2026/05/008",
+      "invoicePattern": "$y/$M/$n(3)",
+      "currentInvoiceNumberPattern": "$y/$M/$n(3)",
+      "proformaNumber": "2026/05/002/PRO",
+      "proformaPattern": "$y/$M/$n(3)/PRO",
+      "orderNumber": null,
+      "orderPattern": "$y/$M/$n(3)/Z"
+    }
+  ],
+  "dir": null,
+  "sort": null,
+  "subSort": null,
+  "subSortDir": null,
+  "totalSize": 1
+}

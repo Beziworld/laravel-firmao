@@ -1,0 +1,63 @@
+{
+  "data": [
+    {
+      "balance": null,
+      "bruttoPrice": 999.0,
+      "calculateFromGross": false,
+      "classificationNumber": null,
+      "description": null,
+      "discount": null,
+      "entryDate": "2010-09-24",
+      "id": 50,
+      "invalidEntry": null,
+      "mode": "SALE",
+      "name": null,
+      "nettoPrice": 818.85,
+      "offer": null,
+      "product": {
+        "id": 51,
+        "name": "De PC Pentium 2,74 2GB"
+      },
+      "productCode": "ST0002",
+      "project": null,
+      "quantity": 1.0,
+      "transaction": {
+        "customerName": null,
+        "id": 50,
+        "name": "Sprzedaż DE PC",
+        "transactionNumber": "1/1/2010"
+      },
+      "type": "ACTUAL",
+      "unit": "szt.",
+      "unitBruttoPrice": 999.0,
+      "unitNettoPrice": 818.85,
+      "vatPercent": 22.0,
+      "vatPrice": 180.15
+    },
+    {
+      "bruttoPrice": 123.0,
+      "discount": null,
+      "entryDate": "2010-09-24",
+      "id": 51,
+      "mode": "SALE",
+      "name": null,
+      "nettoPrice": 100.0,
+      "product": "Usługa montażu",
+      "productCode": null,
+      "quantity": 2.0,
+      "transaction": {
+        "id": 50,
+        "transactionNumber": "1/1/2010"
+      },
+      "type": "ACTUAL",
+      "unit": "godz.",
+      "unitBruttoPrice": 61.5,
+      "unitNettoPrice": 50.0,
+      "vatPercent": 23.0,
+      "vatPrice": 23.0
+    }
+  ],
+  "dir": "ASC",
+  "sort": "transaction",
+  "totalSize": 2
+}

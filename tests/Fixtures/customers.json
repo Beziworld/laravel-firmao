@@ -1,0 +1,162 @@
+{
+  "data": [
+    {
+      "actualCost": 0.0,
+      "balance": 0.0,
+      "bankAccountNumber": null,
+      "correspondenceAddress": {
+        "city": "Przykładowo",
+        "country": "Polska",
+        "county": null,
+        "postCode": "00-001",
+        "street": "ul. Testowa 1"
+      },
+      "createdBy": {
+        "id": 19,
+        "label": "Jan Testowy"
+      },
+      "creationDate": "2026-01-16T09:45:14Z",
+      "customFields": {
+        "custom1": null,
+        "custom2": "VIP",
+        "custom3": null
+      },
+      "customerGroups": [
+        {
+          "id": 18,
+          "name": "Stali klienci"
+        }
+      ],
+      "customerType": {
+        "color": null,
+        "key": "CUSTOMER",
+        "label": "Klient",
+        "label_de": "Klient",
+        "label_en": "Client"
+      },
+      "description": null,
+      "email": null,
+      "email2": null,
+      "email3": null,
+      "emails": null,
+      "id": 7001,
+      "identificationNumber": "000000000",
+      "industry": {
+        "color": "#FFFFFF",
+        "key": "7",
+        "label": "Usługi",
+        "label_de": "Usługi",
+        "label_en": "Surveying"
+      },
+      "krs": null,
+      "label": "Gmina Przykładowa",
+      "lastUpdateDate": "2026-03-05T10:10:16Z",
+      "name": "Gmina Przykładowa",
+      "naturalPerson": false,
+      "nipNumber": "1060000062",
+      "officeAddress": {
+        "city": "Przykładowo",
+        "country": "Polska",
+        "county": null,
+        "postCode": "00-001",
+        "street": "ul. Testowa 1"
+      },
+      "ownership": "PRIVATE",
+      "permissions": {
+        "customer": [
+          "create",
+          "read",
+          "update"
+        ]
+      },
+      "phone": "221234567",
+      "phoneOther": null,
+      "phoneOther2": null,
+      "phones": [
+        "221234567"
+      ],
+      "salePriceGroup": "A",
+      "status": {
+        "color": "#008DFF",
+        "key": "0",
+        "label": "Potencjalny",
+        "label_de": "Potencjalny",
+        "label_en": "Potential",
+        "visibilityOnKanban": "VISIBLE"
+      },
+      "tags": [],
+      "vatUE": null,
+      "voivodeship": "Mazowieckie",
+      "website": null
+    },
+    {
+      "actualCost": 0.0,
+      "balance": 0.0,
+      "bankAccountNumber": "50 1020 5558 1111 1702 0600 0067",
+      "correspondenceAddress": null,
+      "createdBy": null,
+      "creationDate": "2002-12-13T11:40:45Z",
+      "customFields": null,
+      "customerGroups": [],
+      "customerType": "PARTNER",
+      "description": "Firma specjalizująca się w serwisie komputerów",
+      "email": "kompservice.firmao@mailinator.com",
+      "email2": "komputery@mailinator.com",
+      "email3": null,
+      "emails": [
+        "kompservice.firmao@mailinator.com",
+        "komputery@mailinator.com"
+      ],
+      "employeesNumber": 1,
+      "faxNumber": "22 398 78 87",
+      "hourlyRate": null,
+      "id": 51,
+      "identificationNumber": null,
+      "income": 0.0,
+      "industry": {
+        "key": "3",
+        "label": "IT"
+      },
+      "krs": null,
+      "label": "KOMP-SERVICE",
+      "lastSalesNote": null,
+      "lastUpdateDate": "2010-05-29T20:53:30Z",
+      "name": "KOMP-SERVICE Jan Kowalski",
+      "nipNumber": "7291077843",
+      "officeAddress": {
+        "city": "Pruszków",
+        "country": "Polska",
+        "county": null,
+        "postCode": "05-800",
+        "street": "Stefana Batorego 3/4"
+      },
+      "ownership": "PRIVATE",
+      "permissions": {
+        "customer": [
+          "create",
+          "read",
+          "update"
+        ]
+      },
+      "phone": "22 345 74 26",
+      "phoneOther": null,
+      "phoneOther2": null,
+      "phones": [
+        "22 345 74 26"
+      ],
+      "plannedCost": 0.0,
+      "plannedIncome": 0.0,
+      "stats": null,
+      "status": null,
+      "tags": [],
+      "vatUE": "PL 7291077843",
+      "voivodeship": null,
+      "website": "www.kompservice.bis"
+    }
+  ],
+  "dir": "DESC",
+  "sort": "id",
+  "subSort": null,
+  "subSortDir": null,
+  "totalSize": 2
+}

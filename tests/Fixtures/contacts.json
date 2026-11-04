@@ -1,0 +1,41 @@
+{
+  "data": [
+    {
+      "address": null,
+      "createdBy": null,
+      "creationDate": "2002-12-13T11:40:45Z",
+      "customer": {
+        "emails": [
+          "icenter.firmao@mailinator.com"
+        ],
+        "id": 50,
+        "label": "Internet Center"
+      },
+      "customFields": null,
+      "departament": "Sekretariat",
+      "description": null,
+      "email": "anna.wojewodzka@mailinator.com",
+      "email2": null,
+      "email3": null,
+      "emails": [
+        "anna.wojewodzka@mailinator.com"
+      ],
+      "firstName": "Anna",
+      "hasReminder": false,
+      "id": 51,
+      "label": "Anna Wojewódzka",
+      "lastName": "Wojewódzka",
+      "lastUpdateDate": "2010-05-29T20:53:30Z",
+      "nextContactDate": null,
+      "phone": "42 688 14 22",
+      "phones": [
+        "42 688 14 22"
+      ],
+      "position": "Sekretarka",
+      "tags": []
+    }
+  ],
+  "dir": "ASC",
+  "sort": "firstName",
+  "totalSize": 1
+}

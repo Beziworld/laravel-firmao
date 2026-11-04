@@ -1,0 +1,84 @@
+{
+  "data": [
+    {
+      "annotations": null,
+      "bruttoPrice": 999,
+      "calculateFromGross": false,
+      "contact": null,
+      "createdBy": {
+        "id": 1,
+        "label": "Jacob Smith"
+      },
+      "creationDate": "2012-11-09T12:06:47Z",
+      "currency": "PLN",
+      "customFields": null,
+      "customer": {
+        "email": "icenter.firmao@mailinator.com",
+        "id": 50,
+        "label": "Internet Center"
+      },
+      "customerAddress": {
+        "city": "Łódź",
+        "country": "Polska",
+        "county": null,
+        "postCode": "91-477",
+        "street": "Piotrkowska 147/8"
+      },
+      "customerName": "Internet Center",
+      "daysToDueDate": 7,
+      "id": 1,
+      "issuingPerson": "Jacob Smith",
+      "lastUpdateDate": "2012-11-09T12:06:48Z",
+      "mode": "SALE",
+      "nettoPrice": 818.85,
+      "nipNumber": "1060000062",
+      "number": "1/11/2012/U",
+      "offerDate": "2012-11-09",
+      "offerStatus": "NEW",
+      "paymentDate": "2012-11-09",
+      "paymentType": "CASH",
+      "project": null,
+      "tags": [],
+      "task": null,
+      "type": "AGREEMENT",
+      "validFrom": "2012-11-09",
+      "vatPrice": 180.15
+    },
+    {
+      "bruttoPrice": 25817.7,
+      "currency": "PLN",
+      "customer": {
+        "id": 7001,
+        "label": "Gmina Przykładowa"
+      },
+      "daysToDueDate": 30,
+      "id": 7002,
+      "lastSelectedInvoiceReport": "Zamowienie",
+      "lastUpdateDate": "2026-05-05T08:00:00Z",
+      "mode": "SALE",
+      "nettoPrice": 20990.0,
+      "number": "2026/05/003/Z",
+      "offerDate": "2026-05-05",
+      "offerStatus": {
+        "color": "#0BEEF2",
+        "key": "8",
+        "label": "Robocze",
+        "label_en": "Draft"
+      },
+      "salesOpportunity": {
+        "id": 7003,
+        "label": "Dostawa sprzętu"
+      },
+      "type": "ORDER",
+      "validFrom": "2026-05-05",
+      "vatPrice": 4827.7,
+      "warehouse": {
+        "id": 1,
+        "name": "Magazyn 1"
+      }
+    }
+  ],
+  "dir": "DESC",
+  "sort": "offerDate",
+  "totalSize": 2
+}

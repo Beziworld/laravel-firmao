@@ -1,0 +1,47 @@
+{
+  "data": [
+    {
+      "attachmentsCount": 0,
+      "bankAccount": null,
+      "createdBy": {
+        "id": 1,
+        "label": "Jacob Smith"
+      },
+      "creationDate": "2017-09-13T08:26:34Z",
+      "currency": "PLN",
+      "customer": {
+        "emails": [
+          "kompservice.firmao@mailinator.com"
+        ],
+        "id": 51,
+        "label": "KOMP-SERVICE"
+      },
+      "customerName": "KOMP-SERVICE Jan Kowalski",
+      "customFields": null,
+      "documentDate": "2017-09-13",
+      "documentNumber": "2017/09/001/PZ",
+      "id": 1,
+      "invoiceDate": "2017-09-13",
+      "issuingPerson": "Jacob Smith",
+      "lastUpdateDate": "2017-09-13T08:26:33Z",
+      "nipNumber": "7291077843",
+      "sourceWarehouse": null,
+      "storageDocBruttoPrice": 29,
+      "storagedocDate": "2017-09-13",
+      "storageDocNettoPrice": 23.58,
+      "storageDocNumber": "2017/09/001/PZ",
+      "storageDocVatPrice": 5.42,
+      "storageStateUpdate": "AUTO_UPDATE",
+      "tags": [],
+      "type": "OUTSIDE_INCOME",
+      "warehouse": {
+        "id": 1,
+        "name": "Magazyn 1"
+      }
+    }
+  ],
+  "dir": "ASC",
+  "multiloggingdetected": true,
+  "sort": "name",
+  "totalSize": 1
+}

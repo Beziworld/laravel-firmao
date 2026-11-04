@@ -1,0 +1,35 @@
+{
+  "data": [
+    {
+      "breakType": null,
+      "createdBy": {
+        "id": 3,
+        "label": "Anna Testowa"
+      },
+      "creationDate": "2026-03-12T08:40:56Z",
+      "dateTimeFrom": "2026-11-10T07:00:00Z",
+      "dateTimeTo": "2026-11-10T15:00:00Z",
+      "description": null,
+      "duration": {
+        "millis": 28800000
+      },
+      "id": 342,
+      "lastUpdateDate": "2026-03-12T08:40:55Z",
+      "leaveStatus": null,
+      "leaveType": null,
+      "remote": false,
+      "tags": [],
+      "task": null,
+      "type": "TASK",
+      "user": {
+        "id": 3,
+        "label": "Anna Testowa"
+      }
+    }
+  ],
+  "dir": "DESC",
+  "sort": "dateTimeTo",
+  "subSort": null,
+  "subSortDir": null,
+  "totalSize": 1
+}

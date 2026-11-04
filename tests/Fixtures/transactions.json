@@ -1,0 +1,70 @@
+{
+  "data": [
+    {
+      "actualPaymentDate": null,
+      "actualPaymentType": null,
+      "approved": true,
+      "attachmentsCount": 0,
+      "bankAccount": {
+        "id": 1,
+        "label": "test"
+      },
+      "calculateFromGross": false,
+      "connectedDocDate": null,
+      "connectedDocNumber": null,
+      "correctionCause": null,
+      "createdBy": {
+        "id": 1,
+        "label": "Jacob Smith"
+      },
+      "creationDate": "2017-09-21T13:38:08Z",
+      "currency": "PLN",
+      "customer": {
+        "discount": null,
+        "emails": null,
+        "id": 1,
+        "label": "DELL",
+        "salePriceGroup": "A"
+      },
+      "customerAddress": {
+        "city": "Łódź",
+        "country": "Polska",
+        "county": null,
+        "postCode": "91-477",
+        "street": "Piotrkowska 147/8"
+      },
+      "customerName": "DELL",
+      "customFields": null,
+      "documentDate": "2017-09-21",
+      "documentNumber": "2017/9/21/21",
+      "id": 50034,
+      "invoiceDate": "2017-09-21",
+      "invoicePatternId": 1,
+      "issuingPerson": "Jacob Smith",
+      "lastSelectedInvoiceReport": "Faktura",
+      "lastUpdateDate": "2017-09-21T13:38:08Z",
+      "mode": "SALE",
+      "nipNumber": "1060000062",
+      "paid": false,
+      "paidValue": 0,
+      "paymentDate": "2017-10-05",
+      "paymentStatus": "NOT_PAID",
+      "paymentType": "TRANSFER",
+      "restOfPaidValue": 1230.0,
+      "tags": [],
+      "transactionBruttoPrice": 1230.0,
+      "transactionDate": "2017-09-21",
+      "transactionNettoPrice": 1000.0,
+      "transactionNumber": "2017/9/21/21",
+      "transactionVatPrice": 230.0,
+      "type": "INVOICE",
+      "warehouse": {
+        "id": 1,
+        "name": "Magazyn 1"
+      }
+    }
+  ],
+  "dir": "DESC",
+  "sort": "transactionDate",
+  "totalSize": 1
+}

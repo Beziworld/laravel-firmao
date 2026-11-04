@@ -1,0 +1,52 @@
+{
+  "data": [
+    {
+      "acquisitionMethod": null,
+      "calculateFromGross": false,
+      "createdBy": {
+        "id": 1,
+        "label": "Jacob Smith"
+      },
+      "creationDate": "2023-09-11T05:28:14Z",
+      "currency": "PLN",
+      "customFields": null,
+      "customer": {
+        "emails": [
+          "dell.firmao@mailinator.com"
+        ],
+        "id": 1,
+        "label": "DELL"
+      },
+      "id": 8,
+      "label": "test",
+      "lastUpdateDate": "2023-09-11T05:28:13Z",
+      "nextContactDate": null,
+      "observers": [],
+      "resignationCause": null,
+      "responsibleUser": {
+        "id": 1,
+        "label": "Jacob Smith"
+      },
+      "salesDate": null,
+      "salesOpportunityValue": 11111.0,
+      "salesOpportunityValueInPLN": 11111.0,
+      "sellingProcess": {
+        "color": "#FFFFFF",
+        "key": "DEFAULT",
+        "label": "Domyślny proces sprzedaży",
+        "label_en": "Default selling process"
+      },
+      "stage": {
+        "color": "#B94747",
+        "key": "3",
+        "label": "Lead pozyskany",
+        "label_en": "Lead acquired"
+      },
+      "status": "OPEN",
+      "tags": []
+    }
+  ],
+  "dir": "DESC",
+  "sort": "creationDate",
+  "totalSize": 1
+}

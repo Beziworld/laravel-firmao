@@ -1,0 +1,14 @@
+{
+  "changelog": [
+    {
+      "deletedWith": "",
+      "modification": "CREATE",
+      "newValueIsDictionary": false,
+      "objectClass": "customer",
+      "objectId": 50001,
+      "objectLabel": "KOMP-SERVICE",
+      "oldValueIsDictionary": false,
+      "property": ""
+    }
+  ]
+}

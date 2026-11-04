@@ -1,0 +1,21 @@
+{
+  "changelog": [
+    {
+      "deletedWith": "",
+      "modification": "CHANGE",
+      "newValueClass": "float",
+      "newValueDisplay": "50",
+      "newValueIsDictionary": false,
+      "objectClass": "product",
+      "objectId": 50001,
+      "objectLabel": "Przykładowy produkt",
+      "oldValueClass": "float",
+      "oldValueDisplay": "0.000",
+      "oldValueIsDictionary": false,
+      "property": "currentStoreState",
+      "subClass": "warehouse",
+      "subId": 1,
+      "subLabel": "Magazyn 1"
+    }
+  ]
+}

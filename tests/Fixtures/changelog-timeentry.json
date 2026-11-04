@@ -1,0 +1,17 @@
+{
+  "changelog": [
+    {
+      "deletedWith": "",
+      "modification": "ATTACH",
+      "newValueClass": "timeentry",
+      "newValueDisplay": "Jacob Smith, CTE\nod {[2017-09-15T07:30:00.000Z]}\n",
+      "newValueId": "50007",
+      "newValueIsDictionary": false,
+      "objectClass": "user",
+      "objectId": 1,
+      "objectLabel": "Jacob Smith",
+      "oldValueIsDictionary": false,
+      "property": "timeEntry"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "data": [
+    {
+      "actualCost": 0,
+      "actualEndDate": null,
+      "actualStartDate": null,
+      "createdBy": {
+        "id": 1,
+        "label": "Jacob Smith"
+      },
+      "creationDate": "2017-09-21T13:11:51Z",
+      "customer": null,
+      "customFields": null,
+      "description": "Opis",
+      "estimatedHours": 8,
+      "id": 50033,
+      "lastUpdateDate": "2017-09-21T13:11:51Z",
+      "name": "Przykładowe zadanie",
+      "parent": null,
+      "percentDone": 0,
+      "plannedEndDate": "2012-07-17T22:00:00Z",
+      "plannedEndDateType": "EXACTLY",
+      "plannedStartDate": "2012-07-16T22:00:00Z",
+      "plannedStartDateType": "EXACTLY",
+      "priority": 300,
+      "project": null,
+      "responsibleUsers": [
+        {
+          "id": 2,
+          "label": "Ethan Lam"
+        }
+      ],
+      "status": {
+        "group": "OPEN",
+        "icon": null,
+        "key": "WAITING",
+        "label": "Oczekujące",
+        "label_de": "Wird erwartet",
+        "label_en": "Waiting"
+      },
+      "tags": [],
+      "taskType": "PROJECT"
+    }
+  ],
+  "dir": "ASC",
+  "sort": "name",
+  "totalSize": 1
+}
