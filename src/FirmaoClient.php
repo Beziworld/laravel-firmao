@@ -27,7 +27,9 @@ use Beziworld\Firmao\Data\SalesNote;
 use Beziworld\Firmao\Exceptions\ApiException;
 use Beziworld\Firmao\Exceptions\PdfNotAvailable;
 use Beziworld\Firmao\Exceptions\RateLimitExceeded;
+use Beziworld\Firmao\Support\HttpLogger;
 use Beziworld\Firmao\Support\Query;
+use Beziworld\Firmao\Support\RetryPolicy;
 use Beziworld\Firmao\Support\Throttle;
 use Closure;
 use Illuminate\Cache\RateLimiter;
@@ -38,6 +40,7 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\LazyCollection;
 use Illuminate\Support\Sleep;
 use JsonException;
+use Psr\Log\LoggerInterface;
 
 /**
  * Client of the Firmao REST API (https://system.firmao.pl/{organization}/svc/v1) for one organization.
@@ -59,6 +62,7 @@ final class FirmaoClient
         private readonly FirmaoConfig $config,
         private readonly ?string $connectionName = null,
         ?RateLimiter $limiter = null,
+        private readonly ?LoggerInterface $logger = null,
     ) {
         if ($limiter !== null && $config->throttlePerMinute !== null) {
             $key = 'firmao:throttle:' . sha1($config->baseUrl . '|' . $config->organization . '|' . $config->login);
@@ -428,8 +432,9 @@ final class FirmaoClient
         $path = trim($path, '/');
         $operation = $method . ' ' . $path;
         $url = $this->config->apiUrl() . '/' . $path . ($query !== [] ? '?' . Query::build($query) : '');
-        $isRead = $method === 'GET';
-        $attempts = $isRead ? $this->config->retries + 1 : 1;
+        // Only reads are safe to repeat: Firmao documents no idempotency key, so a repeated
+        // POST, PUT or DELETE could create a second record or apply a change twice.
+        $policy = $method === 'GET' ? $this->config->retryPolicy() : new RetryPolicy(1);
         $encoded = null;
 
         if ($body !== null) {
@@ -456,8 +461,8 @@ final class FirmaoClient
                     $response = $request->send($method, $url);
                 }
             } catch (ConnectionException $exception) {
-                if ($attempt < $attempts) {
-                    $this->pause($attempt, null);
+                if ($policy->shouldRetry($attempt, null)) {
+                    $this->pause($policy->delay($attempt));
 
                     continue;
                 }
@@ -473,8 +478,8 @@ final class FirmaoClient
 
             $retryAfter = is_numeric($response->header('Retry-After')) ? (int) $response->header('Retry-After') : null;
 
-            if ($attempt < $attempts && ($status === 429 || $status >= 500)) {
-                $this->pause($attempt, $retryAfter);
+            if ($policy->shouldRetry($attempt, $status)) {
+                $this->pause($policy->delay($attempt, $retryAfter));
 
                 continue;
             }
@@ -491,20 +496,20 @@ final class FirmaoClient
 
     private function pending(): PendingRequest
     {
-        return $this->http->createPendingRequest()
+        $request = $this->http->createPendingRequest()
             ->withBasicAuth($this->config->login, $this->config->password)
             ->timeout($this->config->timeout)
             ->connectTimeout($this->config->connectTimeout);
+
+        if ($this->logger !== null) {
+            $request->withMiddleware(HttpLogger::middleware($this->logger, 'Firmao'));
+        }
+
+        return $request;
     }
 
-    private function pause(int $attempt, ?int $retryAfter): void
+    private function pause(int $milliseconds): void
     {
-        $milliseconds = $retryAfter !== null
-            ? $retryAfter * 1000
-            : $this->config->retryDelay * 2 ** ($attempt - 1);
-
-        $milliseconds = min($milliseconds, $this->config->maxRetryWait * 1000);
-
         if ($milliseconds > 0) {
             Sleep::for($milliseconds)->milliseconds();
         }

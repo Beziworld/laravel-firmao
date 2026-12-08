@@ -287,6 +287,44 @@ PROFESSIONAL 50 000 between 7:00 and 17:00, four times more at night). Keep `FIR
 All extend `Exceptions\FirmaoException`. An unknown organization identifier makes Firmao return its HTML 404 page; the
 exception message says so.
 
+## Testing your application
+
+`Firmao::fake()` replaces Firmao responses with canned ones, so the real client, payload preparation and data objects
+run in your tests without network access. Every organization on every configured Firmao host is answered: `customers`
+returns one customer, other lists an empty page, creations a change log with a `CREATE` entry (id `1001`), updates a
+`CHANGE` entry and reports a small PDF. Assertions see only requests sent to the Firmao API.
+
+```php
+use Beziworld\Firmao\Facades\Firmao;
+
+Firmao::fake();
+Firmao::fake(['products*' => ['data' => [['id' => 5, 'name' => 'Kabel']], 'totalSize' => 1]]);  // override any path below /svc/v1/
+
+$this->post('/orders/7/invoice');
+
+Firmao::assertInvoiceCreated(fn (array $body) => $body['customer'] === 7001);
+Firmao::assertCreated('customers', fn (array $body) => $body['nipNumber'] === '1060000062');
+Firmao::assertSent(fn (Illuminate\Http\Client\Request $request) => $request->method() === 'PUT');
+Firmao::assertSentCount(2);
+Firmao::assertNothingSent();
+Firmao::recorded();   // collection of the Firmao requests
+```
+
+## Reliability and diagnostics
+
+- **Retries:** reads (GET) are retried after connection errors, HTTP 429 and 5xx with an exponential delay or the
+  `Retry-After` header, capped at `FIRMAO_MAX_RETRY_WAIT` seconds (`FIRMAO_RETRY_ATTEMPTS=3` in total,
+  `FIRMAO_RETRY_SLEEP=1000` ms, `1` disables it). Writes (POST, PUT, DELETE, uploads) create or change records
+  without an idempotency key and are never retried. The former `FIRMAO_RETRIES` and `FIRMAO_RETRY_DELAY` variables
+  and `retries` / `retry_delay` keys still work.
+- **Throttling:** `FIRMAO_THROTTLE` (60 requests per minute) keeps every process within the Firmao limit.
+- **Logging:** set `FIRMAO_LOG_CHANNEL` to a log channel to record the method, URL, status and duration of every
+  request. Bodies, headers, credentials and e-mail, phone, NIP or PESEL filters are never logged.
+- **Health check:** `php artisan firmao:ping` (alias of `firmao:check`, `--all` for every connection) verifies the
+  organization and credentials with a read of one customer.
+- **About:** `php artisan about` shows the default connection, the number of connections, whether the credentials
+  of the default connection are set, the throttle and the log channel.
+
 ## Development
 
 ```bash

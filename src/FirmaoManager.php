@@ -8,6 +8,7 @@ use Beziworld\Firmao\Exceptions\InvalidConfiguration;
 use Illuminate\Cache\RateLimiter;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Http\Client\Factory as HttpFactory;
+use Psr\Log\LoggerInterface;
 
 /**
  * Resolves Firmao clients for any number of organizations.
@@ -29,6 +30,7 @@ final class FirmaoManager
         private readonly HttpFactory $http,
         private readonly Config $config,
         private readonly ?RateLimiter $limiter = null,
+        private readonly ?LoggerInterface $logger = null,
     ) {}
 
     /**
@@ -40,7 +42,7 @@ final class FirmaoManager
     {
         $name ??= $this->getDefaultConnection();
 
-        return $this->clients[$name] ??= new FirmaoClient($this->http, $this->configFor($name), $name, $this->limiter);
+        return $this->clients[$name] ??= new FirmaoClient($this->http, $this->configFor($name), $name, $this->limiter, $this->logger);
     }
 
     /**
@@ -55,6 +57,7 @@ final class FirmaoManager
             $config instanceof FirmaoConfig ? $config : FirmaoConfig::fromArray(self::merge($this->shared(), $config)),
             null,
             $this->limiter,
+            $this->logger,
         );
     }
 
@@ -150,7 +153,7 @@ final class FirmaoManager
     }
 
     /**
-     * Options shared by every connection: everything outside "default", "connections" and "sync".
+     * Options shared by every connection: everything outside "default", "connections", "sync" and "log".
      *
      * @return array<string, mixed>
      */
@@ -158,7 +161,7 @@ final class FirmaoManager
     {
         $config = $this->config->get('firmao', []);
         $config = is_array($config) ? $config : [];
-        unset($config['default'], $config['connections'], $config['sync']);
+        unset($config['default'], $config['connections'], $config['sync'], $config['log']);
 
         /** @var array<string, mixed> $config */
         return $config;

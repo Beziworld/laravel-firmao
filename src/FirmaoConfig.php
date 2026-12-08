@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Beziworld\Firmao;
 
 use Beziworld\Firmao\Exceptions\InvalidConfiguration;
+use Beziworld\Firmao\Support\RetryPolicy;
 
 /**
  * Validated, immutable settings of one Firmao organization.
@@ -54,6 +55,7 @@ final readonly class FirmaoConfig
         }
 
         $dataFormat = $config['data_format'] ?? 'MEDIUM';
+        $retry = is_array($config['retry'] ?? null) ? $config['retry'] : [];
         $throttle = $config['throttle'] ?? 60;
 
         return new self(
@@ -63,8 +65,11 @@ final readonly class FirmaoConfig
             baseUrl: rtrim($baseUrl, '/'),
             timeout: self::positive($config['timeout'] ?? null, 30),
             connectTimeout: self::positive($config['connect_timeout'] ?? null, 10),
-            retries: self::natural($config['retries'] ?? null, 2),
-            retryDelay: self::natural($config['retry_delay'] ?? null, 1000),
+            // The former "retries" and "retry_delay" keys take precedence when a published configuration still has them.
+            retries: isset($config['retries'])
+                ? self::natural($config['retries'], 2)
+                : self::positive($retry['attempts'] ?? null, 3) - 1,
+            retryDelay: self::natural($config['retry_delay'] ?? $retry['sleep'] ?? null, 1000),
             maxRetryWait: self::natural($config['max_retry_wait'] ?? null, 60),
             pageSize: self::positive($config['page_size'] ?? null, 500),
             dataFormat: is_string($dataFormat) && trim($dataFormat) !== '' ? trim($dataFormat) : null,
@@ -79,6 +84,14 @@ final readonly class FirmaoConfig
     public function apiUrl(): string
     {
         return $this->baseUrl . '/' . rawurlencode($this->organization) . '/svc/v1';
+    }
+
+    /**
+     * Retry rules of read requests: the first attempt plus the configured retries.
+     */
+    public function retryPolicy(): RetryPolicy
+    {
+        return new RetryPolicy($this->retries + 1, $this->retryDelay, $this->maxRetryWait);
     }
 
     private static function string(mixed $value): ?string

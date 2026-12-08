@@ -45,10 +45,18 @@ return [
     | Transport
     |--------------------------------------------------------------------------
     |
-    | Read requests (GET) are retried "retries" times on connection errors,
-    | HTTP 5xx and HTTP 429, waiting "retry_delay" milliseconds (doubled on
-    | every attempt) or the Retry-After header, capped at "max_retry_wait"
-    | seconds. Write requests are never retried.
+    | Read requests (GET) are tried up to "retry.attempts" times in total on
+    | connection errors, HTTP 5xx and HTTP 429, waiting "retry.sleep"
+    | milliseconds (doubled on every attempt) or the Retry-After header,
+    | capped at "max_retry_wait" seconds; 1 disables retrying. Write requests
+    | create or change records without an idempotency key and are never
+    | retried. The former "retries" (retries after the first attempt) and
+    | "retry_delay" keys and their FIRMAO_RETRIES and FIRMAO_RETRY_DELAY
+    | variables are still honoured.
+    |
+    | Set "log.channel" to record the method, URL, status and duration of
+    | every request. Bodies, headers, credentials and personal filters
+    | (e-mail, phone, NIP, PESEL) are never logged.
     |
     | Firmao accepts at most 60 requests per minute and 5 concurrent
     | requests per organization. "throttle" keeps a sliding window of the
@@ -70,9 +78,14 @@ return [
 
     'connect_timeout' => (int) env('FIRMAO_CONNECT_TIMEOUT', 10),
 
-    'retries' => (int) env('FIRMAO_RETRIES', 2),
+    'retry' => [
+        'attempts' => (int) env('FIRMAO_RETRY_ATTEMPTS', (int) env('FIRMAO_RETRIES', 2) + 1),
+        'sleep' => (int) env('FIRMAO_RETRY_SLEEP', env('FIRMAO_RETRY_DELAY', 1000)),
+    ],
 
-    'retry_delay' => (int) env('FIRMAO_RETRY_DELAY', 1000),
+    'log' => [
+        'channel' => env('FIRMAO_LOG_CHANNEL'),
+    ],
 
     'max_retry_wait' => (int) env('FIRMAO_MAX_RETRY_WAIT', 60),
 

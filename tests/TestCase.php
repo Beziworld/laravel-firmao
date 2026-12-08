@@ -37,7 +37,7 @@ abstract class TestCase extends Orchestra
             'login' => self::LOGIN,
             'password' => self::PASSWORD,
         ]);
-        $app['config']->set('firmao.retry_delay', 0);
+        $app['config']->set('firmao.retry.sleep', 1);
         $app['config']->set('firmao.throttle', null);
         $app['config']->set('cache.default', 'array');
     }

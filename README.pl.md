@@ -287,6 +287,40 @@ w godzinach 7:00 do 17:00, w nocy czterokrotnie więcej). Ustaw `FIRMAO_PAGE_SIZ
 Wszystkie dziedziczą po `Exceptions\FirmaoException`. Przy nieznanym identyfikatorze organizacji Firmao zwraca stronę
 HTML 404; komunikat wyjątku to wyjaśnia.
 
+## Testy w aplikacji
+
+`Firmao::fake()` podmienia odpowiedzi Firmao na przygotowane, więc w testach działa prawdziwy klient, przygotowanie
+danych i obiekty danych, bez połączenia z siecią. Odpowiedź dostaje każda organizacja na każdym skonfigurowanym hoście
+Firmao: `customers` zwraca jednego kontrahenta, inne listy pustą stronę, tworzenie dziennik zmian z wpisem `CREATE`
+(id `1001`), aktualizacja wpis `CHANGE`, a raporty mały plik PDF. Asercje widzą tylko zapytania wysłane do API Firmao.
+
+```php
+use Beziworld\Firmao\Facades\Firmao;
+
+Firmao::fake();
+Firmao::fake(['products*' => ['data' => [['id' => 5, 'name' => 'Kabel']], 'totalSize' => 1]]);  // nadpisanie dowolnej ścieżki pod /svc/v1/
+
+Firmao::assertInvoiceCreated(fn (array $body) => $body['customer'] === 7001);
+Firmao::assertCreated('customers', fn (array $body) => $body['nipNumber'] === '1060000062');
+Firmao::assertSentCount(2);
+Firmao::assertNothingSent();
+```
+
+## Niezawodność i diagnostyka
+
+- **Ponawianie:** odczyty (GET) są ponawiane po błędach połączenia, HTTP 429 i 5xx z rosnącym opóźnieniem albo zgodnie
+  z nagłówkiem `Retry-After`, najwyżej `FIRMAO_MAX_RETRY_WAIT` sekund (`FIRMAO_RETRY_ATTEMPTS=3` prób łącznie,
+  `FIRMAO_RETRY_SLEEP=1000` ms, `1` wyłącza). Zapisy (POST, PUT, DELETE, wysyłka plików) tworzą lub zmieniają rekordy
+  bez klucza idempotencji, więc nigdy nie są ponawiane. Dotychczasowe zmienne `FIRMAO_RETRIES` i `FIRMAO_RETRY_DELAY`
+  oraz klucze `retries` / `retry_delay` nadal działają.
+- **Limit zapytań:** `FIRMAO_THROTTLE` (60 zapytań na minutę) utrzymuje wszystkie procesy w limicie Firmao.
+- **Logi:** `FIRMAO_LOG_CHANNEL` wskazuje kanał logów, do którego trafia metoda, URL, status i czas każdego zapytania.
+  Treść, nagłówki, dane dostępowe oraz filtry po e-mailu, telefonie, NIP-ie lub PESEL-u nigdy nie są logowane.
+- **Sprawdzenie połączenia:** `php artisan firmao:ping` (alias `firmao:check`, `--all` dla wszystkich połączeń)
+  weryfikuje organizację i dane dostępowe odczytem jednego kontrahenta.
+- **About:** `php artisan about` pokazuje domyślne połączenie, liczbę połączeń, obecność danych dostępowych domyślnego
+  połączenia, limit zapytań i kanał logów.
+
 ## Rozwój
 
 ```bash

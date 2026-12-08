@@ -27,7 +27,7 @@ it('resolves named connections with their own credentials and shared options', f
 
     expect($client->connectionName())->toBe('second')
         ->and($client->config()->pageSize)->toBe(100)
-        ->and($client->config()->retryDelay)->toBe(0)
+        ->and($client->config()->retryDelay)->toBe(1)
         ->and(Firmao::connectionNames())->toBe(['default', 'second'])
         ->and(Firmao::connection('second'))->toBe($client);
 

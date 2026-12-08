@@ -19,6 +19,13 @@ final class CheckCommand extends Command
         {connection? : Connection name; the default connection when omitted}
         {--all : Check every configured connection}';
 
+    /**
+     * "firmao:ping" is the name shared with the other beziworld API clients.
+     *
+     * @var array<string>
+     */
+    protected $aliases = ['firmao:ping'];
+
     /** @var string */
     protected $description = 'Check the Firmao API connection and credentials';
 
